@@ -1,0 +1,24 @@
+# Render (render.com): New + > Blueprint > pick the GitHub repository that holds these files.
+services:
+  - type: web
+    name: imt-scheduler
+    runtime: docker
+    plan: starter            # a persistent disk needs a paid plan; it keeps the schedule between restarts
+    healthCheckPath: /api/ping
+    disk:
+      name: imt-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: EDITOR_CODE     # program managers' access code - a long phrase of your own, e.g. IMT-2027-EDIT-7QK4
+        sync: false
+      - key: VIEWER_CODE     # director's view-only code
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DEMO_OTP        # "1" = show the OTP on the sign-in page (TRIAL ONLY, anyone could sign in). Delete once SMS works.
+        value: "1"
+      - key: ANTHROPIC_API_KEY  # for the 'Write industry note' button (optional) - from console.anthropic.com > API keys
+        sync: false
+      - key: SMS_CONFIG      # SMS gateway settings as one line of JSON - see DEPLOY.txt
+        sync: false

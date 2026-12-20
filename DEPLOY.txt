@@ -1,0 +1,59 @@
+IMT SCHEDULER + FACULTY PAGE - PUT IT ON THE INTERNET (any phone or laptop, any network)
+=========================================================================================
+Result:  https://<name>.onrender.com/          program office (editor / viewer access code)
+         https://<name>.onrender.com/faculty/  faculty (mobile OTP)
+
+STEP 1  Make a free GitHub account (github.com) -> New repository -> Private -> upload ALL files of this folder
+        (server.js, Dockerfile, render.yaml, public/ ). Use "Add file > Upload files" and drag the folder contents in.
+STEP 2  Make an account at render.com -> New + -> Blueprint -> connect GitHub -> pick the repository.
+        It asks for EDITOR_CODE and VIEWER_CODE: type two long phrases of your own and note them down.
+        (Leave SMS_CONFIG empty for now.)  The "starter" plan (about US$7/month) is needed so the schedule is kept on a disk.
+STEP 3  Wait for "Live". Open https://<name>.onrender.com/ -> enter the EDITOR code. The scheduler loads with all programmes and
+        the college-news data.  Menu -> Faculty access -> "Faculty mobile numbers": paste  Name, mobile  one per line.
+STEP 4  Faculty open https://<name>.onrender.com/faculty/ , type their mobile, press "Send code".
+        TRIAL MODE: because DEMO_OTP=1, the 6-digit code appears on that page (no SMS is sent). Use this only while testing.
+
+GOING LIVE - REAL SMS (needed before real faculty use)
+  1. Open an account with an Indian SMS provider (MSG91, Fast2SMS, Gupshup, Twilio...). In India the OTP message template
+     must be registered (DLT) with the provider - they guide you.
+  2. In Render -> your service -> Environment:  delete DEMO_OTP, and set SMS_CONFIG to one line of JSON from the provider's
+     "send SMS" API, for example:
+     {"provider":"http","url":"https://api.example.com/send","method":"POST","headers":{"authkey":"YOUR-KEY"},
+      "contentType":"application/json","body":"{\"to\":\"{phone91}\",\"message\":\"{message}\"}",
+      "template":"Your IMT login code is {otp}. Valid 5 minutes."}
+     Placeholders you can use: {phone} 10-digit, {phone91} with 91, {message}, {otp}. Send the provider's API page to me and
+     I will write this line for you. Never share the key in public places.
+  3. Save -> Render restarts. Faculty now get the OTP by SMS.
+  Until SMS_CONFIG is set and DEMO_OTP removed, a public site shows no code on the page, so nobody can sign in by OTP.
+
+WHO UPDATES WHAT  (each office has its own code)
+  Program office (EDITOR code) ...... schedule, events, faculty access, everything
+  Research office ................... Publications, Faculty development (faculty activities)
+  Placement cell .................... Company visits, Placement report
+  Student affairs ................... Student achievements
+  Alumni relations committee ........ Alumni activities
+  Executive education ............... MDPs
+  Open the scheduler address, enter the office's code, and that office sees only its own lists (add / edit / remove, or paste
+  rows from Excel). It cannot see or change the schedule or student rosters. Everything saved appears on the faculty page within
+  a minute. Codes: scheduler Menu -> Department access (editor only; "New code" replaces one). They are also printed in the
+  server log at start. Offices and their lists can be changed in DATA_DIR/config.json ("departments").
+  The scheduler page itself is not public: visitors see only a sign-in box and get the page after a valid code.
+
+INDUSTRY-RELEVANCE NOTES (optional)
+  In the scheduler, Publications -> paste the abstract -> "Write industry note". Claude writes a ~130-word note on how the research
+  connects to current business problems and who can use it; the office reads, edits and saves it, and faculty see it on the
+  faculty page under "Why it matters for industry". Only the title/abstract of that one publication is sent to Anthropic.
+  Needs a key: create one at console.anthropic.com (API keys), add it in Render > Environment as ANTHROPIC_API_KEY (on a laptop:
+  set ANTHROPIC_API_KEY before starting, or put {"ai":{"apiKey":"..."}} in data/config.json). Cost is a few paise per note.
+  Without a key the button says it is not connected and notes can still be typed by hand. Keep the key private.
+
+PHONE APP FEEL (for the director)
+  The faculty page installs like an app. Android/Chrome: open the link -> menu (three dots) -> "Install app" / "Add to Home screen".
+  iPhone/Safari: Share button -> "Add to Home Screen". It gets the IMT icon and opens full-screen with no browser bars.
+
+OTHER
+  * Custom address (faculty.imt.ac.in): IT adds a CNAME in DNS and you add the domain in Render > Settings > Custom Domains.
+  * Backups: daily snapshots in /data/backups (Render disk).  Keep the editor code private - the scheduler holds student rosters.
+  * Fallback login: Menu > Faculty access can issue a PIN for any faculty member (works without SMS).
+  * Settings: PORT, DATA_DIR, TRUST_PROXY, EDITOR_CODE, VIEWER_CODE, DEMO_OTP, SMS_CONFIG.
+  * Railway / Fly.io / any Docker host: same files; set the same variables and mount a disk at /data.

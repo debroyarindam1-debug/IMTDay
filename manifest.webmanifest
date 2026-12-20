@@ -1,0 +1,31 @@
+{
+ "name": "IMT Faculty",
+ "short_name": "IMT Faculty",
+ "description": "Classes, meetings, events, placements, research and alumni at IMT Ghaziabad",
+ "start_url": "/faculty/",
+ "scope": "/faculty/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0c1220",
+ "theme_color": "#1e398c",
+ "icons": [
+  {
+   "src": "/faculty/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/faculty/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/faculty/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
